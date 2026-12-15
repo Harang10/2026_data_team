@@ -85,6 +85,10 @@ export const presets = [
     {label:'서안동 산지가 2024.7',values:{salePrice:17500},note:'10,500원/600g'},
     {label:'도매가 2025.9 (비교용)',values:{salePrice:22167},note:'13,300원/600g · 농가 수취가 아님'},
   ]},
+  {id:'product',label:'판매 형태',options:[
+    {label:'건고추',values:{yieldPer1000:239,yieldBoost:1.4,salePrice:15167,dryerKw:8.5},note:'노지 통계 239kg × 스마트팜 1.4배 · 서안동 산지가'},
+    {label:'풋고추',values:{yieldPer1000:5028,yieldBoost:1,salePrice:4446,dryerKw:0,dryerPrice:0},note:'시설고추 통계 5,028kg · 4,446원/kg · 건조 없음'},
+  ]},
   {id:'power',label:'전기 계약종별',options:[
     {label:'농사용(을) 저압',values:{baseRate:1150,energyRate:65.9},note:'기본 1,150원/kW · 65.9원/kWh'},
     {label:'농사용(을) 고압',values:{baseRate:1210,energyRate:68.6},note:'기본 1,210원/kW · 여름·겨울 68.6원/kWh (봄·가을 66.6원)'},
@@ -120,7 +124,7 @@ export function calculate(input) {
   const electricity=baseFee+energyFee;
   const totalYield=s.area/1000*s.yieldPer1000*s.yieldBoost;
   const freshYield=totalYield/(s.dryRatio/100);
-  const dryingBatches=totalYield>0?Math.ceil(freshYield/s.dryerCapacity):0;
+  const dryingBatches=totalYield>0&&s.dryerKw>0?Math.ceil(freshYield/s.dryerCapacity):0;
   const dryingKwh=dryingBatches*s.dryerKw*s.dryerHours;
   const drying=dryingKwh*s.energyRate*rateFactor;
   const fertilizer=Math.ceil(s.baseBags*s.area/1000)*s.basePrice+Math.ceil(s.topBags*s.area/1000)*s.topPrice;

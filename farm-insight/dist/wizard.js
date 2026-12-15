@@ -24,6 +24,12 @@ export const questions = [
       {label:'칼탄패스',desc:'농우바이오 · 1,200립 170,000원',values:{...cropBase,seedPackPrice:170000}},
     ],
     note:'모든 품종 공통: 발아율 95% · 1,000㎡당 건고추 239kg · 산지가 15,167원/kg. 품종별 수량 자료는 조사 중이에요.'},
+  {id:'product',tag:'seed',type:'choice',title:'고추를 어떻게\n팔 건가요?',sub:'판매 형태에 따라 생산량·단가·건조 비용이 함께 정해져요.',
+    options:[
+      {label:'건고추',desc:'빨갛게 익혀 말려서 · 1,000㎡당 335kg · 15,167원/kg',values:{yieldPer1000:239,yieldBoost:1.4,salePrice:15167,dryerKw:8.5,dailyHours:2}},
+      {label:'풋고추',desc:'초록색 생고추 그대로 · 1,000㎡당 5,028kg · 4,446원/kg',values:{yieldPer1000:5028,yieldBoost:1,salePrice:4446,dryerKw:0,dryerPrice:0,dailyHours:4}},
+    ],
+    note:'건고추는 노지 통계 × 스마트팜 1.4배, 풋고추는 시설고추 통계(이미 시설 기준이라 배율 없음)예요. 풋고추는 자주 따야 해서 노동시간을 2배로 잡았고, 겨울 난방비는 아직 계산하지 않아요.'},
   {id:'seedling',tag:'seed',type:'ox',title:'씨앗부터\n직접 키우나요?',sub:'모종을 사서 심는 농가도 많아요. 모종이면 포기 수 × 모종 가격으로 계산해요.',
     options:[
       {label:'씨앗부터',mark:'O',desc:'종자 봉지 가격으로 계산',values:{seedlingPrice:0}},
@@ -44,10 +50,10 @@ export const questions = [
     chips:[{label:'5개월',value:5},{label:'6개월',value:6},{label:'7개월',value:7}]},
   {id:'smart',tag:'smart',type:'choice',title:'어떤 스마트팜을\n생각하고 있나요?',sub:'모델에 따라 설치비와 전기 사용량이 정해져요.',
     options:[
-      {label:'간편형',desc:'환경 센서 · 자동 관수',values:{yieldBoost:1.4,laborSaving:30,construction:30000000,contractKw:5,monthlyKwh:500}},
-      {label:'표준형',desc:'+ 자동 개폐 · 양액 · 원격 제어',values:{yieldBoost:1.4,laborSaving:30,construction:120000000,contractKw:10,monthlyKwh:2000}},
-      {label:'고급형',desc:'+ 냉난방 · 보광',values:{yieldBoost:1.4,laborSaving:30,construction:250000000,contractKw:30,monthlyKwh:6000}},
-      {label:'견적을 받았어요',desc:'설치비를 직접 입력할게요',values:{yieldBoost:1.4,laborSaving:30,contractKw:10,monthlyKwh:2000},next:'quote'},
+      {label:'간편형',desc:'환경 센서 · 자동 관수',values:{laborSaving:30,construction:30000000,contractKw:5,monthlyKwh:500}},
+      {label:'표준형',desc:'+ 자동 개폐 · 양액 · 원격 제어',values:{laborSaving:30,construction:120000000,contractKw:10,monthlyKwh:2000}},
+      {label:'고급형',desc:'+ 냉난방 · 보광',values:{laborSaving:30,construction:250000000,contractKw:30,monthlyKwh:6000}},
+      {label:'견적을 받았어요',desc:'설치비를 직접 입력할게요',values:{laborSaving:30,contractKw:10,monthlyKwh:2000},next:'quote'},
     ],
     note:'생산량은 노지의 1.4배, 노동시간은 30% 적게 계산해요(물주기·환기 자동화, 수확은 손작업). 모델별 설치비·전력량은 팀 가정값이에요. 고추 스마트팜 실측 자료가 생기면 바뀝니다.'},
   {id:'quote',tag:'smart',type:'number',when:a=>a.smart===3,title:'1,000㎡당 설치비\n견적은 얼마인가요?',sub:'면적에 맞춰 자동으로 계산해요.',
@@ -61,7 +67,7 @@ export const questions = [
       {label:'잘 모르겠어요',desc:'소규모 농가에 흔한 저압으로 계산해요',values:{baseRate:1150,energyRate:65.9}},
     ],
     note:'한국전력 요금표 2025.4.1 적용. 건조기 전기료도 이 요금으로 계산해요.'},
-  {id:'dryer',tag:'smart',type:'ox',title:'고추 건조기가\n이미 있나요?',sub:'없다면 구입비 240만원(8.5kW · 생고추 200kg급)을 초기 투자금에 더해요.',
+  {id:'dryer',tag:'smart',type:'ox',when:a=>a.product!==1,title:'고추 건조기가\n이미 있나요?',sub:'없다면 구입비 240만원(8.5kW · 생고추 200kg급)을 초기 투자금에 더해요.',
     options:[
       {label:'있어요',mark:'O',desc:'구입비 0원 · 전기료만 계산',values:{dryerPrice:0}},
       {label:'없어요',mark:'X',desc:'새로 구입 240만원',values:{dryerPrice:2400000}},
