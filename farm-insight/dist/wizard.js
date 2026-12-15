@@ -27,9 +27,9 @@ export const questions = [
   {id:'product',tag:'seed',type:'choice',title:'고추를 어떻게\n팔 건가요?',sub:'판매 형태에 따라 생산량·단가·건조 비용이 함께 정해져요.',
     options:[
       {label:'건고추',desc:'빨갛게 익혀 말려서 · 1,000㎡당 335kg · 15,167원/kg',values:{yieldPer1000:239,yieldBoost:1.4,salePrice:15167,dryerKw:8.5,heatingPerKg:0,dailyHours:2}},
-      {label:'풋고추',desc:'초록색 생고추 그대로 · 1,000㎡당 5,028kg · 4,446원/kg',values:{yieldPer1000:5028,yieldBoost:1,salePrice:4446,dryerKw:0,dryerPrice:0,heatingPerKg:617,dailyHours:2.5}},
+      {label:'풋고추',desc:'초록색 생고추 그대로 · 1,000㎡당 5,028kg · 4,446원/kg',values:{yieldPer1000:5028,yieldBoost:1,salePrice:4446,dryerKw:0,dryerPrice:0,heatingPerKg:1040,dailyHours:2.5}},
     ],
-    note:'건고추는 노지 통계 × 스마트팜 1.4배, 풋고추는 시설고추 통계(이미 시설 기준이라 배율 없음)예요. 풋고추는 시설고추 통계대로 노동 약 400시간(하루 2.5시간)과 난방비 kg당 617원을 넣어요.'},
+    note:'건고추는 노지 통계 × 스마트팜 1.4배, 풋고추는 시설고추 통계(이미 시설 기준이라 배율 없음)예요. 풋고추는 시설고추 통계대로 노동 약 400시간(하루 2.5시간)과 난방비 kg당 1,040원(2025년 경남 시설고추 통계)을 넣어요.'},
   {id:'seedling',tag:'seed',type:'ox',title:'씨앗부터\n직접 키우나요?',sub:'모종을 사서 심는 농가도 많아요. 모종이면 포기 수 × 모종 가격으로 계산해요.',
     options:[
       {label:'씨앗부터',mark:'O',desc:'종자 봉지 가격으로 계산',values:{seedlingPrice:0}},

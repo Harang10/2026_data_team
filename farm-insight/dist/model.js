@@ -24,7 +24,7 @@ export const groups = [
     ['baseRate','kW당 월 기본요금',1150,0,10000,10,'원','0원','10,000원','한전 농사용(을) 저압, 2025.4.1 적용'],
     ['energyRate','kWh당 사용요금',65.9,0,500,.1,'원','0원','500원','한전 농사용(을) 저압, 2025.4.1 적용'],
     ['electricitySurcharge','전기요금 추가 요금률',14,0,50,1,'%','0%','50%','기후환경·연료비조정요금·부가세·전력기반기금 합계. 단가 미확인으로 원본의 14% 가정을 유지했습니다.'],
-    ['heatingPerKg','kg당 난방·광열비',0,0,3000,10,'원/kg','0원','3,000원','하우스 난방 연료비. 시설 풋고추는 kg당 617원(한국농촌경제연구원 2014, 2008~2012년 통계). 노지 건고추는 0원.'],
+    ['heatingPerKg','kg당 난방·광열비',0,0,3000,10,'원/kg','0원','3,000원','하우스 난방 연료비. 시설고추는 kg당 약 1,040원(경남 2025년 수도광열비 521만원/1,000㎡ ÷ 5,028kg, 농촌진흥청 지역 농산물 소득 자료). 노지 건고추는 0원.'],
   ]},
   {title:'고추 건조',fields:[
     ['dryRatio','건조율(생고추→건고추)',18.1,5,40,.1,'%','5%','40%','통계청 기준 18.1%. 생고추 무게 = 건고추 ÷ 건조율'],
@@ -88,7 +88,7 @@ export const presets = [
   ]},
   {id:'product',label:'판매 형태',options:[
     {label:'건고추',values:{yieldPer1000:239,yieldBoost:1.4,salePrice:15167,dryerKw:8.5,heatingPerKg:0},note:'노지 통계 239kg × 스마트팜 1.4배 · 서안동 산지가'},
-    {label:'풋고추',values:{yieldPer1000:5028,yieldBoost:1,salePrice:4446,dryerKw:0,dryerPrice:0,heatingPerKg:617},note:'시설고추 통계 5,028kg · 4,446원/kg · 난방 617원/kg · 건조 없음'},
+    {label:'풋고추',values:{yieldPer1000:5028,yieldBoost:1,salePrice:4446,dryerKw:0,dryerPrice:0,heatingPerKg:1040},note:'시설고추 통계 5,028kg · 4,446원/kg · 난방 1,040원/kg · 건조 없음'},
   ]},
   {id:'power',label:'전기 계약종별',options:[
     {label:'농사용(을) 저압',values:{baseRate:1150,energyRate:65.9},note:'기본 1,150원/kW · 65.9원/kWh'},
