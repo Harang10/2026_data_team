@@ -16,6 +16,7 @@ export const groups = [
     ['dailyHours','1,000㎡당 하루 노동시간',2,0,48,.5,'시간','0시간','48시간','작업자 시간을 모두 더한 값을 1,000㎡ 기준으로 넣으면 면적에 맞춰 늘어납니다.'],
     ['workdays','월 근무일수',25,0,31,1,'일','0일','31일'],
     ['hourlyWage','시간당 임금',11000,0,50000,100,'원','0원','50,000원','참고: 2024 노지고추 노동비(자가노동 포함)는 1,000㎡당 약 327만원입니다.'],
+    ['laborSaving','스마트팜 노동 절감률',30,0,80,5,'%','0%','80%','물주기·환기 자동화로 줄어드는 몫. 시범사업 최대 77% 절감(경기도 농업기술원)이지만 고추 수확은 손으로 해서 30%로 잡았습니다(팀 가정값).'],
   ]},
   {title:'전기요금',fields:[
     ['contractKw','1,000㎡당 설비 계약전력',10,0,200,1,'kW','0kW','200kW','면적에 맞춰 늘어나고, 건조기 소비전력은 따로 더합니다.'],
@@ -109,7 +110,7 @@ export function calculate(input) {
   const seedPacks=Math.ceil(seedCount/s.seedPackSize);
   const seed=s.seedlingPrice>0?plantCount*s.seedlingPrice:seedPacks*s.seedPackPrice;
   const scale=s.area/1000;
-  const labor=s.dailyHours*scale*s.workdays*s.hourlyWage*s.months;
+  const labor=s.dailyHours*scale*s.workdays*s.hourlyWage*s.months*(1-s.laborSaving/100);
   const rateFactor=1+s.electricitySurcharge/100;
   // 계약전력 = 면적에 비례하는 설비 + 건조기. 기본요금은 쉬는 달에도 12개월 내고, 사용요금은 재배하는 달에만 낸다.
   const contractTotal=s.contractKw*scale+s.dryerKw;

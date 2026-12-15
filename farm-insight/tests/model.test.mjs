@@ -4,7 +4,7 @@ import {defaults,presets,matchPreset,calculate,sanitize,scenario} from '../dist/
 
 const close=(a,b,eps=1e-6)=>assert.ok(Math.abs(a-b)<eps,`${a} ≠ ${b}`);
 // 원본 파이썬 계산과 같은 조건: 새 항목을 끄고 예전 기본값을 넣는다.
-const legacy={...defaults,yieldBoost:1,dailyHours:4,yieldPer1000:3000,salePrice:7000,areaPerPlant:.5,seedPackPrice:150,seedPackSize:1,germination:100,
+const legacy={...defaults,yieldBoost:1,dailyHours:4,laborSaving:0,yieldPer1000:3000,salePrice:7000,areaPerPlant:.5,seedPackPrice:150,seedPackSize:1,germination:100,
   baseRate:1200,energyRate:60,baseBags:5,basePrice:26500,topBags:3,topPrice:25000,compostBags:0,sprayCount:6,pesticidePrice:25000,
   dryerKw:0,dryerPrice:0,fallowMonths:0};
 
@@ -35,3 +35,4 @@ test('seedlings replace seed packs and land rent is charged once a year',()=>{co
 test('labor and facility power grow with area; the dryer adds to contract power',()=>{const a=calculate(defaults),b=calculate({...defaults,area:3000});close(b.costs.labor,a.costs.labor*3);close(b.energyFee,a.energyFee*3);assert.equal(a.contractTotal,10+8.5);assert.equal(b.contractTotal,30+8.5);});
 test('base fee is paid for all 12 months, even in rotation years',()=>{const r=calculate(defaults);close(r.baseFee,18.5*1150*12*1.14);const rot=calculate({...defaults,fallowMonths:42});close(rot.baseFee*rot.cyclesPerYear,18.5*1150*12*1.14);});
 test('yield boost multiplies harvest and revenue',()=>{const a=calculate({...defaults,yieldBoost:1}),b=calculate(defaults);close(b.totalYield,a.totalYield*1.4);close(b.revenue,a.revenue*1.4);});
+test('labor saving cuts labor cost by its share',()=>{const a=calculate({...defaults,laborSaving:0}),b=calculate(defaults);close(b.costs.labor,a.costs.labor*.7);});

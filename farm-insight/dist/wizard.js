@@ -44,12 +44,12 @@ export const questions = [
     chips:[{label:'5개월',value:5},{label:'6개월',value:6},{label:'7개월',value:7}]},
   {id:'smart',tag:'smart',type:'choice',title:'어떤 스마트팜을\n생각하고 있나요?',sub:'모델에 따라 설치비와 전기 사용량이 정해져요.',
     options:[
-      {label:'간편형',desc:'환경 센서 · 자동 관수',values:{yieldBoost:1.4,construction:30000000,contractKw:5,monthlyKwh:500}},
-      {label:'표준형',desc:'+ 자동 개폐 · 양액 · 원격 제어',values:{yieldBoost:1.4,construction:120000000,contractKw:10,monthlyKwh:2000}},
-      {label:'고급형',desc:'+ 냉난방 · 보광',values:{yieldBoost:1.4,construction:250000000,contractKw:30,monthlyKwh:6000}},
-      {label:'견적을 받았어요',desc:'설치비를 직접 입력할게요',values:{yieldBoost:1.4,contractKw:10,monthlyKwh:2000},next:'quote'},
+      {label:'간편형',desc:'환경 센서 · 자동 관수',values:{yieldBoost:1.4,laborSaving:30,construction:30000000,contractKw:5,monthlyKwh:500}},
+      {label:'표준형',desc:'+ 자동 개폐 · 양액 · 원격 제어',values:{yieldBoost:1.4,laborSaving:30,construction:120000000,contractKw:10,monthlyKwh:2000}},
+      {label:'고급형',desc:'+ 냉난방 · 보광',values:{yieldBoost:1.4,laborSaving:30,construction:250000000,contractKw:30,monthlyKwh:6000}},
+      {label:'견적을 받았어요',desc:'설치비를 직접 입력할게요',values:{yieldBoost:1.4,laborSaving:30,contractKw:10,monthlyKwh:2000},next:'quote'},
     ],
-    note:'생산량은 노지의 1.4배로 계산해요(스마트팜 도입 농가 조사 +44.6%). 모델별 설치비·전력량은 팀 가정값이에요. 고추 스마트팜 실측 자료가 생기면 바뀝니다.'},
+    note:'생산량은 노지의 1.4배, 노동시간은 30% 적게 계산해요(물주기·환기 자동화, 수확은 손작업). 모델별 설치비·전력량은 팀 가정값이에요. 고추 스마트팜 실측 자료가 생기면 바뀝니다.'},
   {id:'quote',tag:'smart',type:'number',when:a=>a.smart===3,title:'1,000㎡당 설치비\n견적은 얼마인가요?',sub:'면적에 맞춰 자동으로 계산해요.',
     field:{key:'construction',unit:'원',min:0,max:500000000,step:1000000},
     chips:[{label:'5천만원',value:50000000},{label:'1억원',value:100000000},{label:'2억원',value:200000000}],
@@ -149,7 +149,7 @@ export function openWizard(root,{values,answers={},preview,onFinish,onSkip}){
     shell(`<div class="wz-q"><span class="wz-tag"><i style="background:${tag.color}"></i>${tag.label}</span><h2 id="wz-title" tabindex="-1">${esc(q.title).replace(/\n/g,'<br>')}</h2><p class="wz-sub">${esc(q.sub)}</p>${body}${q.note?`<p class="wz-note">${esc(q.note)}</p>`:''}</div><div class="wz-cta"><button class="wz-primary" data-act="next" ${canNext(q)?'':'disabled'}>${index===list.length-1?'결과 보기':'다음'}</button></div>`,{progress:(index+1)/(list.length+1)});
     if(q.type==='multi')updateLabor();
   }
-  function updateLabor(){const el=root.querySelector('#wz-extra');if(!el)return;const total=draft.dailyHours*draft.area/1000*draft.workdays*draft.hourlyWage*draft.months;el.textContent=`재배 ${fmt(draft.months,.5)}개월 동안 인건비 약 ${fmt(Math.round(total/10000))}만원`;}
+  function updateLabor(){const el=root.querySelector('#wz-extra');if(!el)return;const total=draft.dailyHours*draft.area/1000*draft.workdays*draft.hourlyWage*draft.months*(1-draft.laborSaving/100);el.textContent=`재배 ${fmt(draft.months,.5)}개월 동안 인건비 약 ${fmt(Math.round(total/10000))}만원`;}
   function drawResult(){
     const r=preview(draft),man=n=>`${fmt(Math.round(n/10000))}만원`;
     const ok=r.met,loss=r.annualProfit<=0;
