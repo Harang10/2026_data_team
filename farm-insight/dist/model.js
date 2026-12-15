@@ -24,7 +24,7 @@ export const groups = [
     ['baseRate','kW당 월 기본요금',1150,0,10000,10,'원','0원','10,000원','한전 농사용(을) 저압, 2025.4.1 적용'],
     ['energyRate','kWh당 사용요금',65.9,0,500,.1,'원','0원','500원','한전 농사용(을) 저압, 2025.4.1 적용'],
     ['electricitySurcharge','전기요금 추가 요금률',14,0,50,1,'%','0%','50%','기후환경·연료비조정요금·부가세·전력기반기금 합계. 단가 미확인으로 원본의 14% 가정을 유지했습니다.'],
-    ['heatingPerKg','kg당 난방·광열비',0,0,3000,10,'원/kg','0원','3,000원','하우스 난방 연료비. 시설고추는 kg당 약 1,040원(경남 2025년 수도광열비 521만원/1,000㎡ ÷ 5,028kg, 농촌진흥청 지역 농산물 소득 자료). 노지 건고추는 0원.'],
+    ['heatingPerKg','kg당 난방·광열비',0,0,3000,10,'원/kg','0원','3,000원','하우스 난방 연료비. 이 값을 넣으면 통계에 전기 사용료가 포함돼 있어 전기 사용요금은 따로 더하지 않습니다. 시설고추는 kg당 약 1,040원(경남 2025년 수도광열비 521만원/1,000㎡ ÷ 5,028kg, 농촌진흥청 지역 농산물 소득 자료). 노지 건고추는 0원.'],
   ]},
   {title:'고추 건조',fields:[
     ['dryRatio','건조율(생고추→건고추)',18.1,5,40,.1,'%','5%','40%','통계청 기준 18.1%. 생고추 무게 = 건고추 ÷ 건조율'],
@@ -84,11 +84,12 @@ export const presets = [
     {label:'서안동 산지가 2025.9',values:{salePrice:15167},note:'9,100원/600g'},
     {label:'서안동 산지가 2026.3',values:{salePrice:14000},note:'8,400원/600g · 최근 저점'},
     {label:'서안동 산지가 2024.7',values:{salePrice:17500},note:'10,500원/600g'},
+    {label:'직거래 (농가 판매가)',values:{salePrice:25000},note:'하우스 건고추 1근 15,000원 · 2025~2026 농가 판매글'},
     {label:'도매가 2025.9 (비교용)',values:{salePrice:22167},note:'13,300원/600g · 농가 수취가 아님'},
   ]},
   {id:'product',label:'판매 형태',options:[
     {label:'건고추',values:{yieldPer1000:239,yieldBoost:1.4,salePrice:15167,dryerKw:8.5,heatingPerKg:0},note:'노지 통계 239kg × 스마트팜 1.4배 · 서안동 산지가'},
-    {label:'풋고추',values:{yieldPer1000:5028,yieldBoost:1,salePrice:4446,dryerKw:0,dryerPrice:0,heatingPerKg:1040},note:'시설고추 통계 5,028kg · 4,446원/kg · 난방 1,040원/kg · 건조 없음'},
+    {label:'풋고추',values:{yieldPer1000:5028,yieldBoost:1,salePrice:4446,dryerKw:0,dryerPrice:0,heatingPerKg:1040,fallowMonths:6},note:'시설고추 통계 5,028kg · 4,446원/kg · 난방 1,040원/kg · 건조 없음'},
   ]},
   {id:'power',label:'전기 계약종별',options:[
     {label:'농사용(을) 저압',values:{baseRate:1150,energyRate:65.9},note:'기본 1,150원/kW · 65.9원/kWh'},
@@ -121,7 +122,8 @@ export function calculate(input) {
   const contractTotal=s.contractKw*scale+s.dryerKw;
   const cyclesPerYear=12/(s.months+s.fallowMonths);
   const baseFee=contractTotal*s.baseRate*12*rateFactor/cyclesPerYear;
-  const energyFee=s.monthlyKwh*scale*s.energyRate*rateFactor*s.months;
+  // 난방·광열비(시설 수도광열비 통계)에는 전기 사용료가 이미 들어 있으므로, 그 값을 쓸 때는 사용요금을 따로 더하지 않는다.
+  const energyFee=s.heatingPerKg>0?0:s.monthlyKwh*scale*s.energyRate*rateFactor*s.months;
   const electricity=baseFee+energyFee;
   const totalYield=s.area/1000*s.yieldPer1000*s.yieldBoost;
   const freshYield=totalYield/(s.dryRatio/100);

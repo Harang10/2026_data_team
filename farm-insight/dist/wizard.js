@@ -27,9 +27,16 @@ export const questions = [
   {id:'product',tag:'seed',type:'choice',title:'고추를 어떻게\n팔 건가요?',sub:'판매 형태에 따라 생산량·단가·건조 비용이 함께 정해져요.',
     options:[
       {label:'건고추',desc:'빨갛게 익혀 말려서 · 1,000㎡당 335kg · 15,167원/kg',values:{yieldPer1000:239,yieldBoost:1.4,salePrice:15167,dryerKw:8.5,heatingPerKg:0,dailyHours:2}},
-      {label:'풋고추',desc:'초록색 생고추 그대로 · 1,000㎡당 5,028kg · 4,446원/kg',values:{yieldPer1000:5028,yieldBoost:1,salePrice:4446,dryerKw:0,dryerPrice:0,heatingPerKg:1040,dailyHours:2.5}},
+      {label:'풋고추',desc:'초록색 생고추 그대로 · 1,000㎡당 5,028kg · 4,446원/kg',values:{yieldPer1000:5028,yieldBoost:1,salePrice:4446,dryerKw:0,dryerPrice:0,heatingPerKg:1040,dailyHours:2.5,fallowMonths:6}},
     ],
     note:'건고추는 노지 통계 × 스마트팜 1.4배, 풋고추는 시설고추 통계(이미 시설 기준이라 배율 없음)예요. 풋고추는 시설고추 통계대로 노동 약 400시간(하루 2.5시간)과 난방비 kg당 1,040원(2025년 경남 시설고추 통계)을 넣어요.'},
+  {id:'channel',tag:'direct',type:'choice',when:a=>a.product!==1,title:'건고추는 어디에\n팔 건가요?',sub:'판매처에 따라 kg당 받는 값이 크게 달라요.',
+    options:[
+      {label:'공판장·농협 출하',desc:'15,167원/kg · 서안동 산지가 2025.9',values:{salePrice:15167}},
+      {label:'직거래',desc:'25,000원/kg · 1근(600g) 15,000원',values:{salePrice:25000}},
+      {label:'반반 섞어서',desc:'20,000원/kg',values:{salePrice:20000}},
+    ],
+    note:'직거래는 손님을 직접 모으고 포장·택배를 해야 해요. 판매가는 2025~2026년 농가 직거래 판매글 기준이에요.'},
   {id:'seedling',tag:'seed',type:'ox',title:'씨앗부터\n직접 키우나요?',sub:'모종을 사서 심는 농가도 많아요. 모종이면 포기 수 × 모종 가격으로 계산해요.',
     options:[
       {label:'씨앗부터',mark:'O',desc:'종자 봉지 가격으로 계산',values:{seedlingPrice:0}},
@@ -39,7 +46,7 @@ export const questions = [
     field:{key:'seedlingPrice',unit:'원',min:10,max:3000,step:10},
     chips:[{label:'140원 · 통계 기준',value:140},{label:'300원',value:300},{label:'500원',value:500}],
     note:'140원은 2024 노지고추 종묘비(1,000㎡당 38.7만원) ÷ 2,778주로 낸 값이에요.'},
-  {id:'disease',tag:'seed',type:'ox',title:'이 밭에서 풋마름병이\n난 적이 있나요?',sub:'병이 난 밭은 고추를 쉬고 다른 작물로 3~4년 돌려짓기를 권해요.',
+  {id:'disease',tag:'seed',type:'ox',when:a=>a.product!==1,title:'이 밭에서 풋마름병이\n난 적이 있나요?',sub:'병이 난 밭은 고추를 쉬고 다른 작물로 3~4년 돌려짓기를 권해요.',
     options:[
       {label:'있어요',mark:'O',desc:'3년 돌려짓기 · 고추 수익은 4년에 1번',values:{fallowMonths:42}},
       {label:'없어요',mark:'X',desc:'매년 고추 1작',values:{fallowMonths:6}},
