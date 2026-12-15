@@ -4,12 +4,12 @@ import {defaults,presets,matchPreset,calculate,sanitize,scenario} from '../dist/
 
 const close=(a,b,eps=1e-6)=>assert.ok(Math.abs(a-b)<eps,`${a} ≠ ${b}`);
 // 원본 파이썬 계산과 같은 조건: 새 항목을 끄고 예전 기본값을 넣는다.
-const legacy={...defaults,yieldPer1000:3000,salePrice:7000,areaPerPlant:.5,seedPackPrice:150,seedPackSize:1,germination:100,
+const legacy={...defaults,yieldBoost:1,dailyHours:4,yieldPer1000:3000,salePrice:7000,areaPerPlant:.5,seedPackPrice:150,seedPackSize:1,germination:100,
   baseRate:1200,energyRate:60,baseBags:5,basePrice:26500,topBags:3,topPrice:25000,compostBags:0,sprayCount:6,pesticidePrice:25000,
   dryerKw:0,dryerPrice:0,fallowMonths:0};
 
 test('legacy inputs still match the original Python formula',()=>{const r=calculate(legacy);assert.equal(r.investment,120000000);assert.equal(r.seedCount,2000);assert.equal(r.totalYield,3000);close(r.totalCost,8160380,.001);assert.equal(r.revenue,21000000);close(r.annualProfit,25679240,.001);close(r.payback,4.673035494041883,1e-4);assert.equal(r.met,true);});
-test('research defaults reproduce the report worked examples',()=>{const r=calculate(defaults);
+test('research defaults reproduce the report worked examples',()=>{const r=calculate({...defaults,yieldBoost:1});
   assert.equal(r.plantCount,2778);assert.equal(r.seedCount,2925);assert.equal(r.seedPacks,3);assert.equal(r.costs.seed,360000);
   assert.equal(r.totalYield,239);assert.equal(r.revenue,239*15167);close(r.freshYield,239/.181);
   assert.equal(r.dryingBatches,7);assert.equal(r.dryingKwh,7*8.5*48);close(r.costs.drying,7*8.5*48*65.9*1.14);
@@ -34,3 +34,4 @@ test('seedlings replace seed packs and land rent is charged once a year',()=>{co
   const legacyRent=calculate({...legacy,landRent:2000000}),target=calculate({...legacy,landRent:2000000,salePrice:legacyRent.targetPrice});close(target.payback,legacy.targetYears,1e-9);});
 test('labor and facility power grow with area; the dryer adds to contract power',()=>{const a=calculate(defaults),b=calculate({...defaults,area:3000});close(b.costs.labor,a.costs.labor*3);close(b.energyFee,a.energyFee*3);assert.equal(a.contractTotal,10+8.5);assert.equal(b.contractTotal,30+8.5);});
 test('base fee is paid for all 12 months, even in rotation years',()=>{const r=calculate(defaults);close(r.baseFee,18.5*1150*12*1.14);const rot=calculate({...defaults,fallowMonths:42});close(rot.baseFee*rot.cyclesPerYear,18.5*1150*12*1.14);});
+test('yield boost multiplies harvest and revenue',()=>{const a=calculate({...defaults,yieldBoost:1}),b=calculate(defaults);close(b.totalYield,a.totalYield*1.4);close(b.revenue,a.revenue*1.4);});

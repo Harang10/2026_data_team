@@ -9,10 +9,11 @@ export const groups = [
   ]},
   {title:'생산과 판매',open:true,fields:[
     ['yieldPer1000','1,000㎡당 생산량(건고추)',239,0,10000,1,'kg','0kg','10,000kg','경북 노지 2025년 통계(2023~2025년 221~252kg). 스마트팜 증수 효과는 가정값으로 따로 조정하세요.'],
+    ['yieldBoost','스마트팜 생산량 배율',1.4,1,3,.1,'배','1배','3배','노지 대비. 기본 1.4배는 스마트팜 도입 농가 실태조사(KREI 2016, 시설원예 생산량 +44.6%) 근거. 비가림 시험 결과는 약 2배입니다.'],
     ['salePrice','건고추 판매 단가',15167,0,50000,1,'원/kg','0원','50,000원','서안동농협 산지가 2025.9 기준(9,100원/600g). 생산량과 같은 건고추 기준으로 입력하세요.'],
   ]},
   {title:'인건비',fields:[
-    ['dailyHours','1,000㎡당 하루 노동시간',4,0,48,.5,'시간','0시간','48시간','작업자 시간을 모두 더한 값을 1,000㎡ 기준으로 넣으면 면적에 맞춰 늘어납니다.'],
+    ['dailyHours','1,000㎡당 하루 노동시간',2,0,48,.5,'시간','0시간','48시간','작업자 시간을 모두 더한 값을 1,000㎡ 기준으로 넣으면 면적에 맞춰 늘어납니다.'],
     ['workdays','월 근무일수',25,0,31,1,'일','0일','31일'],
     ['hourlyWage','시간당 임금',11000,0,50000,100,'원','0원','50,000원','참고: 2024 노지고추 노동비(자가노동 포함)는 1,000㎡당 약 327만원입니다.'],
   ]},
@@ -116,7 +117,7 @@ export function calculate(input) {
   const baseFee=contractTotal*s.baseRate*12*rateFactor/cyclesPerYear;
   const energyFee=s.monthlyKwh*scale*s.energyRate*rateFactor*s.months;
   const electricity=baseFee+energyFee;
-  const totalYield=s.area/1000*s.yieldPer1000;
+  const totalYield=s.area/1000*s.yieldPer1000*s.yieldBoost;
   const freshYield=totalYield/(s.dryRatio/100);
   const dryingBatches=totalYield>0?Math.ceil(freshYield/s.dryerCapacity):0;
   const dryingKwh=dryingBatches*s.dryerKw*s.dryerHours;
