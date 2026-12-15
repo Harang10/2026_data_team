@@ -5,7 +5,10 @@ export const groups = [
     ['area','재배 면적',1000,100,10000,50,'㎡','100㎡','10,000㎡'],
     ['months','재배 기간',6,1,12,.5,'개월','1개월','12개월','노지 건고추는 5월 정식 후 8~10월 수확하는 연 1작이 일반적입니다.'],
     ['targetYears','목표 투자금 회수 기간',5,1,30,.5,'년','1년','30년'],
-    ['construction','1,000㎡당 설치비',120000000,0,500000000,1000000,'원','0원','5억원','고추 스마트팜 설치비 실측 자료가 없어 원본 가정값을 유지했습니다. 실제 견적으로 바꿔 주세요.'],
+    ['construction','1,000㎡당 설치비',120000000,0,500000000,1000000,'원','0원','5억원','정부 지원단가 기준: 간편형 약 3,300만원(청년희망 간편형), 표준형 1억 3,300만원(연동온실+복합환경제어 133,000원/㎡), 고급형 3억원(철골유리온실 300,000원/㎡). 실제 견적으로 바꿔 주세요.'],
+    ['subsidyRate','설치비 정부 보조율',0,0,80,5,'%','0%','80%','스마트팜 ICT 융복합 확산사업은 국비 20%+지방비 30% = 보조 50%. 융자는 갚아야 해서 투자금에 남깁니다.'],
+    ['facilityLife','시설 사용 기간',10,3,30,1,'년','3년','30년','회수 기간이 이보다 길면 시설을 바꿔야 할 때까지 투자금을 못 돌려받는다는 경고를 띄웁니다(팀 가정값).'],
+    ['repairRate','연간 시설 수리·유지비',1,0,10,.5,'%','0%','10%','설치비 대비 매년 드는 수리비(팀 가정값). 2025년 농가 시설 수리·유지비는 전년보다 22.2% 올랐습니다.'],
   ]},
   {title:'생산과 판매',open:true,fields:[
     ['yieldPer1000','1,000㎡당 생산량(건고추)',239,0,10000,1,'kg','0kg','10,000kg','경북 노지 2025년 통계(2023~2025년 221~252kg). 스마트팜 증수 효과는 가정값으로 따로 조정하세요.'],
@@ -24,7 +27,7 @@ export const groups = [
     ['baseRate','kW당 월 기본요금',1150,0,10000,10,'원','0원','10,000원','한전 농사용(을) 저압, 2025.4.1 적용'],
     ['energyRate','kWh당 사용요금',65.9,0,500,.1,'원','0원','500원','한전 농사용(을) 저압, 2025.4.1 적용'],
     ['electricitySurcharge','전기요금 추가 요금률',14,0,50,1,'%','0%','50%','기후환경·연료비조정요금·부가세·전력기반기금 합계. 단가 미확인으로 원본의 14% 가정을 유지했습니다.'],
-    ['heatingPerKg','kg당 난방·광열비',0,0,3000,10,'원/kg','0원','3,000원','하우스 난방 연료비. 이 값을 넣으면 통계에 전기 사용료가 포함돼 있어 전기 사용요금은 따로 더하지 않습니다. 시설고추는 kg당 약 1,040원(경남 2025년 수도광열비 521만원/1,000㎡ ÷ 5,028kg, 농촌진흥청 지역 농산물 소득 자료). 노지 건고추는 0원.'],
+    ['heatingPerKg','kg당 난방·광열비',0,0,3000,10,'원/kg','0원','3,000원','하우스 난방 연료비. 이 값을 넣으면 통계에 전기 사용료가 포함돼 있어 전기 사용요금은 따로 더하지 않습니다. 시설고추는 kg당 400원(2024 전국 영농광열비 201만원/1,000㎡ ÷ 5,028kg, 국립원예특작과학원). 추운 지역은 더 높습니다(경남 2025 수도광열비 기준 1,040원). 노지 건고추는 0원.'],
   ]},
   {title:'고추 건조',fields:[
     ['dryRatio','건조율(생고추→건고추)',18.1,5,40,.1,'%','5%','40%','통계청 기준 18.1%. 생고추 무게 = 건고추 ÷ 건조율'],
@@ -56,6 +59,7 @@ export const groups = [
   {title:'휴지 기간 · 기타 비용',fields:[
     ['fallowMonths','재배 사이 휴지 기간',6,0,48,.5,'개월','0개월','48개월','재배 6개월 + 휴지 6개월 = 연 1작. 풋마름병 발생 밭은 3~4년 돌려짓기가 권장됩니다.'],
     ['otherCost','재배 1회 기타 비용',0,0,50000000,100000,'원','0원','5,000만원','수도·포장·운송 등 별도 지출을 더하세요.'],
+    ['facilityExtra','시설 재배 추가 비용(1,000㎡당)',0,0,10000000,10000,'원','0원','1,000만원','풋고추: 2024 시설고추 생산비의 종묘·재료·용역비(276.5만원) 중 앱이 따로 계산하는 종자·비료·농약(약 79만원)을 뺀 197만원.'],
     ['landRent','연간 토지 임차료',0,0,50000000,100000,'원','0원','5,000만원','빌린 땅이면 1년에 내는 전체 금액. 재배 횟수와 상관없이 매년 나갑니다.'],
   ]},
 ];
@@ -88,8 +92,8 @@ export const presets = [
     {label:'도매가 2025.9 (비교용)',values:{salePrice:22167},note:'13,300원/600g · 농가 수취가 아님'},
   ]},
   {id:'product',label:'판매 형태',options:[
-    {label:'건고추',values:{yieldPer1000:239,yieldBoost:1.4,salePrice:15167,dryerKw:8.5,heatingPerKg:0},note:'노지 통계 239kg × 스마트팜 1.4배 · 서안동 산지가'},
-    {label:'풋고추',values:{yieldPer1000:5028,yieldBoost:1,salePrice:4446,dryerKw:0,dryerPrice:0,heatingPerKg:1040,fallowMonths:6},note:'시설고추 통계 5,028kg · 4,446원/kg · 난방 1,040원/kg · 건조 없음'},
+    {label:'건고추',values:{yieldPer1000:239,yieldBoost:1.4,salePrice:15167,dryerKw:8.5,heatingPerKg:0,facilityExtra:0},note:'노지 통계 239kg × 스마트팜 1.4배 · 서안동 산지가'},
+    {label:'풋고추',values:{yieldPer1000:5028,yieldBoost:1,salePrice:4446,dryerKw:0,dryerPrice:0,heatingPerKg:400,fallowMonths:6,facilityExtra:1970000},note:'2024 시설고추 통계 5,028kg · 4,446원/kg · 광열 400원/kg · 건조 없음'},
   ]},
   {id:'power',label:'전기 계약종별',options:[
     {label:'농사용(을) 저압',values:{baseRate:1150,energyRate:65.9},note:'기본 1,150원/kW · 65.9원/kWh'},
@@ -110,7 +114,7 @@ export function sanitize(values={}) {
 export function calculate(input) {
   const s=sanitize(input);
   const facility=s.area/1000*s.construction;
-  const investment=facility+s.dryerPrice;
+  const investment=facility*(1-s.subsidyRate/100)+s.dryerPrice;
   const plantCount=Math.ceil(s.area/s.areaPerPlant);
   const seedCount=Math.ceil(plantCount/(s.germination/100));
   const seedPacks=Math.ceil(seedCount/s.seedPackSize);
@@ -135,8 +139,11 @@ export function calculate(input) {
   const pesticide=Math.ceil(s.pesticideUnits*s.area/1000)*s.sprayCount*s.pesticidePrice;
   // 임차료는 연 단위로 나가므로 재배 1회 비용에는 연간 임차료 ÷ 연간 재배 횟수로 나눠 넣는다.
   const land=s.landRent/cyclesPerYear;
+  // 수리비는 보조 여부와 상관없이 시설 전체에 대해 매년 든다.
+  const repair=facility*s.repairRate/100/cyclesPerYear;
+  const facilityMaterials=s.facilityExtra*scale;
   const heating=totalYield*s.heatingPerKg;
-  const costs={labor,electricity,heating,drying,seed,fertilizer,compost,pesticide,land,other:s.otherCost};
+  const costs={labor,electricity,heating,drying,seed,fertilizer,compost,pesticide,facilityMaterials,repair,land,other:s.otherCost};
   const totalCost=Object.values(costs).reduce((a,b)=>a+b,0);
   const revenue=totalYield*s.salePrice;
   const profit=revenue-totalCost;
@@ -145,7 +152,7 @@ export function calculate(input) {
   const met=annualProfit>0&&payback!==null&&payback<=s.targetYears;
   const breakeven=totalYield>0?totalCost/totalYield:null;
   const targetPrice=totalYield>0?(totalCost+investment/s.targetYears/cyclesPerYear)/totalYield:null;
-  return {contractTotal,baseFee,energyFee,investment,facility,plantCount,seedCount,seedPacks,freshYield,dryingBatches,dryingKwh,costs,totalCost,totalYield,revenue,profit,cyclesPerYear,annualProfit,payback,met,breakeven,targetPrice};
+  return {lifeExceeded:payback!==null&&payback>s.facilityLife,contractTotal,baseFee,energyFee,investment,facility,plantCount,seedCount,seedPacks,freshYield,dryingBatches,dryingKwh,costs,totalCost,totalYield,revenue,profit,cyclesPerYear,annualProfit,payback,met,breakeven,targetPrice};
 }
 // Scenarios may exceed slider bounds; apply changes to outputs so the stated percentages remain exact.
 export function scenario(input,priceFactor,yieldFactor) {

@@ -4,7 +4,7 @@ import {defaults,presets,matchPreset,calculate,sanitize,scenario} from '../dist/
 
 const close=(a,b,eps=1e-6)=>assert.ok(Math.abs(a-b)<eps,`${a} ≠ ${b}`);
 // 원본 파이썬 계산과 같은 조건: 새 항목을 끄고 예전 기본값을 넣는다.
-const legacy={...defaults,yieldBoost:1,dailyHours:4,laborSaving:0,yieldPer1000:3000,salePrice:7000,areaPerPlant:.5,seedPackPrice:150,seedPackSize:1,germination:100,
+const legacy={...defaults,yieldBoost:1,dailyHours:4,laborSaving:0,repairRate:0,yieldPer1000:3000,salePrice:7000,areaPerPlant:.5,seedPackPrice:150,seedPackSize:1,germination:100,
   baseRate:1200,energyRate:60,baseBags:5,basePrice:26500,topBags:3,topPrice:25000,compostBags:0,sprayCount:6,pesticidePrice:25000,
   dryerKw:0,dryerPrice:0,fallowMonths:0};
 
@@ -37,6 +37,8 @@ test('base fee is paid for all 12 months, even in rotation years',()=>{const r=c
 test('yield boost multiplies harvest and revenue',()=>{const a=calculate({...defaults,yieldBoost:1}),b=calculate(defaults);close(b.totalYield,a.totalYield*1.4);close(b.revenue,a.revenue*1.4);});
 test('labor saving cuts labor cost by its share',()=>{const a=calculate({...defaults,laborSaving:0}),b=calculate(defaults);close(b.costs.labor,a.costs.labor*.7);});
 test('fresh green pepper skips drying and sells by fresh weight',()=>{const q=questions.find(q=>q.id==='product');const r=calculate({...defaults,...q.options[1].values});assert.equal(r.costs.drying,0);assert.equal(r.dryingBatches,0);close(r.totalYield,5028);close(r.revenue,5028*4446);assert.equal(r.contractTotal,10);});
-test('fresh pepper pays heating per kg',()=>{const q=questions.find(q=>q.id==='product');const r=calculate({...defaults,...q.options[1].values});close(r.costs.heating,5028*1040);assert.equal(calculate(defaults).costs.heating,0);});
+test('fresh pepper pays heating per kg',()=>{const q=questions.find(q=>q.id==='product');const r=calculate({...defaults,...q.options[1].values});close(r.costs.heating,5028*400);assert.equal(calculate(defaults).costs.heating,0);});
 test('heating statistic replaces the separate power usage fee',()=>{const q=questions.find(q=>q.id==='product');const r=calculate({...defaults,...q.options[1].values});assert.equal(r.energyFee,0);assert.ok(r.baseFee>0);assert.ok(calculate(defaults).energyFee>0);});
 test('sales channel and disease questions only apply to dried pepper',()=>{const ch=questions.find(q=>q.id==='channel'),di=questions.find(q=>q.id==='disease');assert.equal(ch.when({product:1}),false);assert.equal(ch.when({product:0}),true);assert.equal(di.when({product:1}),false);});
+test('subsidy cuts investment but not repair; long payback flags facility life',()=>{const a=calculate(defaults),b=calculate({...defaults,subsidyRate:50});close(b.investment,a.facility*.5+defaults.dryerPrice);close(b.costs.repair,a.costs.repair);close(a.costs.repair,a.facility*.01);assert.equal(calculate({...defaults,salePrice:25000}).lifeExceeded,true);assert.equal(calculate({...legacy}).lifeExceeded,false);});
+test('fresh pepper adds greenhouse materials scaled by area',()=>{const q=questions.find(q=>q.id==='product');const r=calculate({...defaults,...q.options[1].values,area:2000});close(r.costs.facilityMaterials,3940000);});
