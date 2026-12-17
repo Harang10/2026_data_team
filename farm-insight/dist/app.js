@@ -100,7 +100,7 @@ function renderScenarios(){
   $('#sensitivity-table').innerHTML=`<div class="table-wrap"><table class="sensitivity-table"><caption class="sr-only">행: 생산량 변화, 열: 판매 단가 변화. 각 셀은 투자금 회수 기간입니다.</caption><thead><tr><th scope="col">생산량 ↓ / 가격 →</th>${changes.map(v=>`<th scope="col">${percent(v)}</th>`).join('')}</tr></thead><tbody>${changes.map(y=>`<tr><th scope="row">${percent(y)}</th>${changes.map(p=>{const r=scenario(state,1+p/100,1+y/100);const pb=r.smart?r.smart.payback:r.payback;return `<td class="${r.met?'met':''} ${y===0&&p===0?'current':''}">${pb===null?'회수 불가':`${format(pb,1)}년`}</td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function syncPresets(){for(const preset of presets){const index=matchPreset(preset,state);$(`#preset-${preset.id}`).value=String(index);$(`#preset-${preset.id}-note`).textContent=index<0?'아래 입력값을 직접 바꾼 상태예요.':preset.options[index].note;}}
-function render(){syncPresets();const result=calculate(state);renderVerdict(result);renderMetrics(result);renderChart(result);renderCosts(result);renderScenarios();}
+function render(){syncPresets();const result=calculate(state);const areaHint=$('#area-hint');if(areaHint)areaHint.textContent=`약 ${format(state.area/3.3058)}평 · ${format(state.area/(state.pyeongPerMajigi*3.3058),1)}마지기 (1마지기 = ${format(state.pyeongPerMajigi)}평 기준)`;renderVerdict(result);renderMetrics(result);renderChart(result);renderCosts(result);renderScenarios();}
 function syncControl(key,value){
   const number=$(`#${key}-number`),range=$(`#${key}-range`);
   number.value=value;range.value=value;
