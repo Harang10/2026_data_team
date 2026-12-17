@@ -166,7 +166,7 @@ export function openWizard(root,{values,answers={},preview,onFinish,onSkip}){
     root.querySelector('h2,[data-focus]')?.focus({preventScroll:true});
   }
   function drawIntro(){
-    shell(`<div class="wz-intro"><div class="wz-hero" aria-hidden="true"><span>🌶</span></div><h2 id="wz-title" tabindex="-1">노지 건고추에 스마트팜,<br>들일 만한지 계산해요</h2><p>질문 ${questions.filter(q=>!q.when).length}개에 답하면 현금 이익, 본인 노동시간, 스마트팜을 들였을 때의 차이를 바로 보여 드려요. 연 1작 기준이에요. 답은 나중에 언제든 바꿀 수 있어요.</p><ul class="wz-legend">${Object.values(tags).map(t=>`<li><i style="background:${t.color}"></i>${t.label}</li>`).join('')}</ul></div><div class="wz-cta"><button class="wz-primary" data-act="start">시작하기</button></div>`);
+    shell(`<div class="wz-intro"><div class="wz-hero" aria-hidden="true"><span>🌶</span></div><h2 id="wz-title" tabindex="-1">스마트팜,<br>들여도 괜찮을까요?</h2><p>질문 ${questions.filter(q=>!q.when).length}개에 답하면 현금 이익, 본인 노동시간, 스마트팜을 들였을 때의 차이를 바로 보여 드려요. 연 1작 기준이에요. 답은 나중에 언제든 바꿀 수 있어요.</p><ul class="wz-legend">${Object.values(tags).map(t=>`<li><i style="background:${t.color}"></i>${t.label}</li>`).join('')}</ul></div><div class="wz-cta"><button class="wz-primary" data-act="start">시작하기</button></div>`);
   }
   function draw(){
     const q=current(),list=visible(),tag=tags[q.tag];
