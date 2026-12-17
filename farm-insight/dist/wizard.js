@@ -70,7 +70,7 @@ export const questions = [
     ],
     note:'의성 마늘·안동 사과 실증 수치를 빌려 온 값이에요. 고추 실측 자료는 아직 없어요.'},
   {id:'quote',tag:'smart',type:'number',when:a=>a.smart!==0,title:'1,000㎡당 장비비는\n얼마인가요?',sub:'견적이 없으면 730만원(2019년 예측치)으로 두세요.',
-    field:{key:'construction',unit:'원',min:0,max:100000000,step:100000},
+    field:{key:'construction',unit:'원',min:0,max:300000000,step:100000},
     chips:[{label:'500만원',value:5000000},{label:'730만원',value:7300000},{label:'1,000만원',value:10000000}],
     extra:v=>`${Math.round(v/10000).toLocaleString('ko-KR')}만원`},
   {id:'subsidy',tag:'smart',type:'choice',when:a=>a.smart!==0,title:'장비비 보조를\n얼마나 받나요?',sub:'안동시 보조율은 확인 중이에요.',

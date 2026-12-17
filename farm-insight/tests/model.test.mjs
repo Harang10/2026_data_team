@@ -7,6 +7,17 @@ const close=(a,b,eps=1e-6)=>assert.ok(Math.abs(a-b)<eps,`${a} ≠ ${b}`);
 const man=(a,b,eps=.06)=>close(a/10000,b,eps); // 만원 단위, 보고서 반올림 허용
 const none={...defaults,smartFarm:0};
 
+// 원본 파이썬 모델(smartfarm_economics.py)과 같은 조건: 새 입력은 예전 값으로 고정한다(보고서 6-5).
+// 수량 계수는 생산량을 계수로 나눠 상쇄하고, 연 2작(재배 6 + 휴지 0)과 기본요금 12개월로 예전 식을 재현한다.
+const legacy={...defaults,smartFarm:2,yieldPer1000:3000/1.041,salePrice:7000,construction:120000000,subsidyRate:0,dryerKw:0,dryerPrice:0,
+  laborMonths:6,dailyHours:4,workdays:25,hourlyWage:11000,contractKw:10,seasonKwh:2000*6,baseMonths:12,baseRate:1200,energyRate:60,electricitySurcharge:14,
+  areaPerPlant:.5,germination:100,seedPackPrice:150,seedPackSize:1,baseBags:5,basePrice:26500,topBags:3,topPrice:25000,compostBags:0,sprayCount:6,pesticidePrice:25000,
+  months:6,fallowMonths:0};
+test('legacy inputs match the original Python model (smartfarm_economics.py)',()=>{
+  const r=calculate(legacy);assert.equal(r.investment,120000000);assert.equal(r.seedCount,2000);close(r.totalYield,3000,1e-9);
+  close(r.costs.seed,300000);close(r.costs.labor,6600000);close(r.costs.electricity,902880,.001);assert.equal(r.costs.fertilizer,207500);close(r.costs.pesticide,150000);
+  close(r.totalCost,8160380,.001);close(r.revenue,21000000,1e-6);close(r.profit,12839620,.001);close(r.payback,4.673035494041883,1e-6);
+});
 test('report defaults (1,000㎡, smart farm B) match the verification values',()=>{
   const r=calculate(defaults);
   man(r.investment,459);man(r.revenue,377.4);man(r.costs.labor,110);man(r.costs.electricity,20.8);man(r.costs.drying,21.2);
