@@ -5,9 +5,9 @@ const $=selector=>document.querySelector(selector);
 const format=(n,digits=0)=>new Intl.NumberFormat('ko-KR',{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(n);
 const won=n=>`${format(n)}원`;
 const years=n=>n===null?'회수 불가':`${format(n,2)}년`;
-const STORAGE_KEY='farm-insight-v3';
+const STORAGE_KEY='farm-insight-v4';
 let state={...defaults},horizon=10,spread=20,view='dashboard',saveTimer,toastTimer,storageAvailable=true;
-const ANSWERS_KEY='farm-insight-v3-answers';let answers={},firstVisit=true;
+const ANSWERS_KEY='farm-insight-v4-answers';let answers={},firstVisit=true;
 try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved&&typeof saved==='object'){state=sanitize(saved);firstVisit=false;}answers=JSON.parse(localStorage.getItem(ANSWERS_KEY)||'{}')||{};}catch{storageAvailable=false;}
 
 function fieldHTML(field){
